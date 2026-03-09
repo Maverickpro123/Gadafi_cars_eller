@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GADAFI Magari · Dar es Salaam</title>
+  <!-- Inter font – clean, no icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #1e1e1e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(4px);
+      border-bottom: 1px solid #eeeeee;
+      z-index: 100;
+      padding: 12px 0;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    /* fixed: logo circle with proper mask / round effect */
+    .logo-circle {
+      width: 48px;
+      height: 48px;
+      background-color: #cf2a2a;
+      border-radius: 50%;                /* perfect round mask */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;                  /* clips the image to circle */
+      box-shadow: 0 4px 10px rgba(207,42,42,0.15);
+    }
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;                 /* ensures image fills circle without distortion */
+      display: block;
+    }
+    .logo-text {
+      font-weight: 600;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+    .logo-text span {
+      color: #cf2a2a;
+      font-weight: 300;
+      margin-left: 2px;
+    }
+    .nav {
+      display: flex;
+      gap: 32px;
+    }
+    .nav a {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #2d2d2d;
+      transition: color 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav a:hover {
+      color: #cf2a2a;
+      border-bottom-color: #cf2a2a;
+    }
+    .mobile-toggle { 
+      display: none; 
+      font-size: 24px; 
+      cursor: pointer; 
+      color: #1e1e1e;
+      background: none;
+      border: none;
+      padding: 8px;
+    }
+
+    /* hero full width — car image behind */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 90vh;
+      min-height: 700px;
+      /* professional car image behind (darkened) */
+      background: url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=2000&auto=format') center center / cover no-repeat;
+      display: flex;
+      align-items: center;
+      color: white;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.5);    /* dark overlay for readability */
+      z-index: 1;
+    }
+    .hero .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      justify-content: flex-start;
+    }
+    .hero-content {
+      max-width: 650px;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(3px);
+      padding: 50px 60px;
+      border-radius: 40px;
+      border: 1px solid rgba(255,255,255,0.15);
+      animation: fadeIn 1.2s ease;
+    }
+    .hero-label {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 6px 18px;
+      border-radius: 60px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .hero-content h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: white;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+    .hero-content h1 span {
+      color: #cf2a2a;
+      font-weight: 500;
+      border-bottom: 3px solid rgba(255,255,255,0.3);
+    }
+    .hero-description {
+      font-size: 1.3rem;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 32px;
+      border-left: 4px solid #cf2a2a;
+      padding-left: 24px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 50px;
+      margin-bottom: 40px;
+    }
+    .hero-stat strong {
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: white;
+      display: block;
+      line-height: 1.2;
+    }
+    .hero-stat span {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.8);
+    }
+    .hero-btns {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 16px 42px;
+      border-radius: 60px;
+      font-weight: 600;
+      transition: all 0.25s;
+      border: 1.5px solid transparent;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+    .btn-primary {
+      background: #cf2a2a;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #ac2222;
+      transform: translateY(-4px);
+    }
+    .btn-outline-light {
+      border-color: white;
+      color: white;
+      background: transparent;
+    }
+    .btn-outline-light:hover {
+      background: white;
+      color: #1e1e1e;
+      transform: translateY(-4px);
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(15px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* section headings */
+    .section-heading {
+      font-size: 2.2rem;
+      font-weight: 550;
+      margin-bottom: 40px;
+      letter-spacing: -0.02em;
+    }
+    .section-heading span { color: #cf2a2a; }
+
+    /* car grid */
+    .car-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 28px;
+      margin: 40px 0;
+    }
+    .car-card {
+      background: white;
+      border: 1px solid #f0f0f0;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: 0.25s;
+    }
+    .car-card:hover {
+      box-shadow: 0 20px 25px -12px rgba(0,0,0,0.06);
+      transform: translateY(-5px);
+    }
+    .car-image { height: 190px; background-size: cover; background-position: center; }
+    .car-content { padding: 20px; }
+    .car-title { font-weight: 600; font-size: 1.2rem; margin-bottom: 4px; }
+    .car-price { color: #cf2a2a; font-weight: 600; font-size: 1.3rem; margin-bottom: 8px; }
+    .car-price small { font-size: 0.8rem; font-weight: 400; color: #7a7a7a; }
+    .car-specs { color: #6b6b6b; font-size: 0.9rem; display: flex; gap: 16px; margin-bottom: 20px; }
+    .car-btn {
+      background: none; border: 1.5px solid #cf2a2a; color: #cf2a2a; padding: 8px 22px;
+      border-radius: 50px; font-weight: 500; cursor: pointer; transition: 0.2s;
+    }
+    .car-btn:hover { background: #cf2a2a; color: white; }
+
+    /* brand strip */
+    .brand-strip {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 48px;
+      margin: 40px 0 10px; padding: 24px 0; border-top: 1px solid #eaeaea; border-bottom: 1px solid #eaeaea;
+      color: #2d2d2d;
+    }
+    .brand-item { font-weight: 500; }
+
+    /* owner card */
+    .owner-card {
+      background: #fafafa; border-radius: 60px; padding: 32px 40px;
+      display: flex; align-items: center; gap: 40px; flex-wrap: wrap; margin-top: 40px;
+      border: 1px solid #efefef;
+    }
+    .owner-img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 3px solid #cf2a2a; }
+    .owner-info h3 { font-size: 2rem; font-weight: 550; }
+    .owner-info p { color: #4a4a4a; max-width: 550px; }
+
+    /* gallery – with 5 slides as requested */
+    .gallery-container { position: relative; max-width: 1000px; margin: 40px auto; border-radius: 30px; overflow: hidden; }
+    .gallery-slides { display: flex; transition: transform 0.4s ease; }
+    .gallery-slide { min-width: 100%; height: 460px; background-size: cover; background-position: center; }
+    .gallery-prev, .gallery-next {
+      position: absolute; top: 50%; transform: translateY(-50%); background: white; color: #1e1e1e;
+      border: none; width: 46px; height: 46px; border-radius: 50%; font-size: 22px; cursor: pointer;
+      transition: 0.2s;
+    }
+    .gallery-prev:hover, .gallery-next:hover { background: #cf2a2a; color: white; }
+    .gallery-prev { left: 20px; } .gallery-next { right: 20px; }
+    .gallery-dots { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+    .gallery-dot { width: 8px; height: 8px; background: rgba(255,255,255,0.4); border-radius: 50%; cursor: pointer; transition: 0.2s; }
+    .gallery-dot.active { background: #cf2a2a; width: 24px; border-radius: 20px; }
+
+    /* testimonials (new section) */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+    .testimonial-card {
+      background: #f9f9f9;
+      border-radius: 30px;
+      padding: 30px;
+      border: 1px solid #eee;
+    }
+    .testimonial-text {
+      font-size: 1.1rem;
+      font-style: italic;
+      color: #2d2d2d;
+      margin-bottom: 20px;
+    }
+    .testimonial-author {
+      font-weight: 600;
+      color: #cf2a2a;
+    }
+
+    /* FAQ – extra */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+    .faq-item {
+      background: #fafafa;
+      border-radius: 30px;
+      padding: 26px;
+    }
+    .faq-item h4 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      color: #1e1e1e;
+    }
+
+    /* contact & map */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 40px 0; }
+    .contact-form input, .contact-form textarea { 
+      padding: 16px 22px; border: 1px solid #e0e0e0; border-radius: 50px; font-size: 1rem; background: white; width: 100%; margin-bottom: 16px;
+    }
+    .contact-form textarea { border-radius: 30px; }
+    .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: #cf2a2a; }
+    .contact-form button { 
+      background: #cf2a2a; color: white; border: none; padding: 16px; border-radius: 60px; font-weight: 500; cursor: pointer; width: 100%; 
+    }
+    .contact-form button:hover { background: #ac2222; }
+    .map-frame { border-radius: 30px; overflow: hidden; height: 100%; min-height: 280px; border: 1px solid #eee; }
+
+    /* footer */
+    .footer {
+      background: #1a1a1a;
+      color: #aaa;
+      padding: 48px 0 24px;
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer-logo {
+      color: white;
+      font-weight: 600;
+      font-size: 1.3rem;
+    }
+    .footer-logo span { color: #cf2a2a; }
+    .footer-links a {
+      color: #ccc;
+      margin-left: 32px;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: #cf2a2a; }
+    .footer-copy {
+      text-align: center;
+      margin-top: 32px;
+      color: #777;
+      font-size: 0.9rem;
+      border-top: 1px solid #333;
+      padding-top: 24px;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .hero { height: 80vh; min-height: 600px; }
+      .hero-content { padding: 30px; }
+      .hero-content h1 { font-size: 2.8rem; }
+      .nav { display: none; } 
+      .mobile-toggle { display: block; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-content { flex-direction: column; text-align: center; }
+      .footer-links a { margin: 0 16px; }
+    }
+    @media (max-width: 600px) {
+      .hero-content h1 { font-size: 2.2rem; }
+      .hero-description { font-size: 1.1rem; }
+      .btn { padding: 14px 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <!-- Fixed: circle now masks image properly -->
+        <div class="logo-circle">
+          <img src="wauzaji_wa_magari_used_1772983797236.jpeg" alt="GADAFI logo">
+        </div>
+        <div class="logo-text">GADAFI<span>magari</span></div>
+      </div>
+      <nav class="nav">
+        <a href="#home">Home</a><a href="#inventory">Stock</a><a href="#about">About</a>
+        <a href="#gallery">Moments</a><a href="#testimonials">Stories</a><a href="#contact">Visit</a>
+      </nav>
+      <button class="mobile-toggle" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO – car image behind (professional) -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-label">Dar es Salaam · showroom</div>
+          <h1>Your car <span>starts here</span></h1>
+          <div class="hero-description">
+            Based in Dar es Salaam. Inspected vehicles, fair prices, 20 years of experience.
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>820+</strong><span>cars sold</span></div>
+            <div class="hero-stat"><strong>1k+</strong><span>happy clients</span></div>
+          </div>
+          <div class="hero-btns">
+            <a href="#inventory" class="btn btn-primary">View stock</a>
+            <a href="#contact" class="btn btn-outline-light">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inventory (TZS prices, English) -->
+    <section id="inventory" class="container" style="padding: 60px 0;">
+      <h2 class="section-heading">Featured <span>vehicles</span></h2>
+      <div class="car-grid" id="carGrid"></div>
+      <div class="brand-strip">
+        <span class="brand-item">Toyota</span><span class="brand-item">Land Rover</span><span class="brand-item">Mercedes</span>
+        <span class="brand-item">BMW</span><span class="brand-item">Nissan</span><span class="brand-item">Suzuki</span>
+        <span class="brand-item">Volkswagen</span>
+      </div>
+    </section>
+
+    <!-- About + Gadafi -->
+    <section id="about" style="background: #fbfbfb; padding: 60px 0;">
+      <div class="container">
+        <div style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap;">
+          <div style="flex:1">
+            <h2 class="section-heading">Experts in <span>used cars</span> Dar</h2>
+            <p style="font-size:1.2rem; margin-bottom:24px;">Over 20 years selling inspected vehicles. Based in Dar es Salaam – visit our showroom.</p>
+          </div>
+          <div style="flex:1">
+            <img src="wauzaji_wa_magari_used_1772983629090.jpeg" style="border-radius:40px; width:100%; border:1px solid #eee;" alt="showroom">
+          </div>
+        </div>
+        <!-- owner card -->
+        <div class="owner-card">
+          <img src="539871385_18280496401273596_6708416640619503141_n.jpg" class="owner-img" alt="Gadafi">
+          <div class="owner-info">
+            <h3>Gadafi Magari</h3>
+            <p>“Trusted by 1000+ clients in Dar es Salaam. Experts in used cars.”</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery with 5 slides (car images) -->
+    <section id="gallery" class="container" style="padding:60px 0;">
+      <h2 class="section-heading">Showroom <span>moments</span></h2>
+      <div class="gallery-container">
+        <div class="gallery-slides" id="gallerySlides">
+          <div class="gallery-slide" style="background-image:url('wauzaji_wa_magari_used_1772983723321.jpeg');"></div>
+          <div class="gallery-slide" style="background-image:url('wauzaji_wa_magari_used_1772983723322.jpeg');"></div>
+          <div class="gallery-slide" style="background-image:url('wauzaji_wa_magari_used_1772983669633.jpeg');"></div>
+          <div class="gallery-slide" style="background-image:url('wauzaji_wa_magari_used_1772983728681.jpeg');"></div>
+          <div class="gallery-slide" style="background-image:url('wauzaji_wa_magari_used_1772983662655.jpeg');"></div>
+        </div>
+        <button class="gallery-prev" id="prevSlide">‹</button>
+        <button class="gallery-next" id="nextSlide">›</button>
+        <div class="gallery-dots" id="galleryDots"></div>
+      </div>
+    </section>
+
+    <!-- Testimonials (new section) -->
+    <section id="testimonials" style="background: #ffffff; padding:60px 0;">
+      <div class="container">
+        <h2 class="section-heading">Client <span>stories</span></h2>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-text">“Gadafi helped me find a reliable Land Cruiser within my budget. The inspection process was thorough.”</div>
+            <div class="testimonial-author">– Amina S., Dar</div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-text">“Bought a BMW X5 from them – smooth transaction and they handled all paperwork. Highly recommend.”</div>
+            <div class="testimonial-author">– James M., Masaki</div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-text">“Fair trade‑in for my old car, and they delivered the new one to my home in Kigamboni.”</div>
+            <div class="testimonial-author">– Fatma K., Kigamboni</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ (expanded) -->
+    <section id="faq" style="background: #fbfbfb; padding:60px 0;">
+      <div class="container">
+        <h2 class="section-heading">Frequently <span>asked</span></h2>
+        <div class="faq-grid">
+          <div class="faq-item"><h4>Financing options?</h4><p>Yes, we partner with major banks in Dar es Salaam – up to 4 years.</p></div>
+          <div class="faq-item"><h4>Vehicles inspected?</h4><p>Every car undergoes a 150-point inspection before sale.</p></div>
+          <div class="faq-item"><h4>Trade-in accepted?</h4><p>Absolutely, we offer fair market value for your current vehicle.</p></div>
+          <div class="faq-item"><h4>Warranty?</h4><p>Up to 1 year or 20,000 km warranty included on all vehicles.</p></div>
+          <div class="faq-item"><h4>Test drive?</h4><p>Walk in any day 9am–6pm, or we can bring the car to you in Dar.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact with Map -->
+    <section id="contact" style="background:#ffffff; padding:60px 0;">
+      <div class="container">
+        <h2 class="section-heading">Contact <span>us</span> Dar</h2>
+        <div class="contact-grid">
+          <form class="contact-form">
+            <input type="text" placeholder="Your name">
+            <input type="email" placeholder="Email address">
+            <input type="tel" placeholder="Phone number">
+            <textarea rows="3" placeholder="Which car are you looking for?"></textarea>
+            <button type="submit">Send message</button>
+          </form>
+          <div>
+            <div class="map-frame">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126743.5858599392!2d39.2291696!3d-6.8160835!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x185c4bae7c1d1b7b%3A0x25c1a3c2a6c7d9b!2sDar%20es%20Salaam!5e0!3m2!1sen!2stz!4v1610000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <p style="margin-top: 16px;">Dar es Salaam, Tanzania · +255 123 456 789</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">GADAFI<span>magari</span></div>
+        <div class="footer-links">
+          <a href="#inventory">Stock</a>
+          <a href="#about">About</a>
+          <a href="#testimonials">Stories</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="footer-copy">© 2025 GADAFI Magari · Dar es Salaam</div>
+    </div>
+  </footer>
+
+  <script>
+    // Car data (English)
+    const cars = [
+      { model: 'Toyota Land Cruiser', price: 'TZS 45M', specs: '2018 · 4.5L', img: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&auto=format' },
+      { model: 'BMW X5', price: 'TZS 38M', specs: '2019 · 3.0L', img: 'https://images.unsplash.com/photo-1617531653332-bd46c24d0c65?w=600&auto=format' },
+      { model: 'Mercedes C200', price: 'TZS 32M', specs: '2020 · 2.0L', img: 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=600&auto=format' },
+      { model: 'Range Rover Evoque', price: 'TZS 42M', specs: '2019 · 2.2L', img: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600&auto=format' },
+      { model: 'Nissan Patrol', price: 'TZS 48M', specs: '2020 · 4.0L', img: 'https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?w=600&auto=format' },
+      { model: 'Suzuki Swift', price: 'TZS 18M', specs: '2021 · 1.2L', img: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&auto=format' }
+    ];
+    document.getElementById('carGrid').innerHTML = cars.map(c => `
+      <div class="car-card"><div class="car-image" style="background-image:url('${c.img}');"></div>
+      <div class="car-content"><div class="car-title">${c.model}</div><div class="car-price"><small>TZS</small> ${c.price}</div>
+      <div class="car-specs">${c.specs}</div><button class="car-btn">Inquire</button></div></div>
+    `).join('');
+
+    // Gallery (5 slides)
+    const slides = document.getElementById('gallerySlides');
+    const prev = document.getElementById('prevSlide');
+    const next = document.getElementById('nextSlide');
+    const dots = document.getElementById('galleryDots');
+    let idx = 0;
+    const total = document.querySelectorAll('.gallery-slide').length; // 5
+    function upd() {
+      slides.style.transform = `translateX(-${idx * 100}%)`;
+      document.querySelectorAll('.gallery-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    // create dots
+    for (let i = 0; i < total; i++) {
+      let d = document.createElement('span');
+      d.className = 'gallery-dot' + (i === 0 ? ' active' : '');
+      d.addEventListener('click', () => { idx = i; upd(); });
+      dots.appendChild(d);
+    }
+    if (prev && next) {
+      prev.addEventListener('click', () => { idx = (idx - 1 + total) % total; upd(); });
+      next.addEventListener('click', () => { idx = (idx + 1) % total; upd(); });
+    }
+
+    // Mobile toggle
+    document.querySelector('.mobile-toggle').addEventListener('click', () => {
+      let n = document.querySelector('.nav');
+      if (n.style.display === 'flex') {
+        n.style.display = 'none';
+      } else {
+        n.style.display = 'flex';
+        n.style.flexDirection = 'column';
+        n.style.position = 'absolute';
+        n.style.top = '70px';
+        n.style.left = '0';
+        n.style.width = '100%';
+        n.style.background = 'white';
+        n.style.padding = '20px';
+        n.style.boxShadow = '0 10px 20px rgba(0,0,0,0.05)';
+      }
+    });
+  </script>
+</body>
+</html>
